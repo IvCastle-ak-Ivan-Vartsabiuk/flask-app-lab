@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+    <h1>Іван Варцаб'юк</h1>
+    <img src="{{ url_for('static', filename='images/photo.jpg') }}" alt="Моє фото" class="img-thumbnail" width="200">
+</section>
+
+<section>
+    <h2>Про себе</h2>
+    <p>Я студент, який вивчає Flask і веб-розробку.</p>
+</section>
+
+<section>
+    <h2>Освіта</h2>
+    <p>Карпатський національний університет ім. Василя Стефаника ( бакалавр 2023 - 2027 ) </p>
+</section>
+
+<section>
+    <h2>Навички</h2>
+    <ul>
+        <li>Python</li>
+        <li>Flask</li>
+        <li>HTML, CSS, Bootstrap</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Проєкти</h2>
+    <p>Flask-проєкт із двома сторінками.</p>
+</section>
+{% endblock %}
