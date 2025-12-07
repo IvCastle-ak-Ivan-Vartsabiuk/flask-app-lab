@@ -1,18 +1,17 @@
 {% extends 'base.html' %}
+{% from 'macros.html' import render_field %}
+
 {% block title %}Вхід{% endblock %}
+
 {% block content %}
 <div class="container mt-5">
   <h2>Вхід</h2>
-  <form method="POST" action="{{ url_for('users.login') }}">
-    <div class="mb-3">
-      <label for="username" class="form-label">Ім’я користувача</label>
-      <input type="text" name="username" class="form-control" required>
-    </div>
-    <div class="mb-3">
-      <label for="password" class="form-label">Пароль</label>
-      <input type="password" name="password" class="form-control" required>
-    </div>
-    <button type="submit" class="btn btn-primary">Увійти</button>
+  <form method="POST" action="{{ url_for('login') }}" novalidate>
+    {{ form.csrf_token }}
+    {{ render_field(form.username) }}
+    {{ render_field(form.password) }}
+    {{ render_field(form.remember) }}
+    {{ form.submit() }}
   </form>
 </div>
 {% endblock %}
