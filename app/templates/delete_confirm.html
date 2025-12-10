@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Post{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Ви впевнені, що хочете видалити пост <strong>"{{ post.title }}"</strong>?</h2>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <button type="submit" class="btn btn-danger">Підтвердити</button>
+        <a href="{{ url_for('posts.detail_post', post_id=post.id) }}"
+           class="btn btn-secondary">Скасувати</a>
+    </form>
+</div>
+{% endblock %}

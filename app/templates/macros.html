@@ -1,13 +1,13 @@
-{% macro render_field(field, class_="") %}
-<div class="mb-3">
-    {{ field.label }}
-    {{ field(class_=class_) }}
+{% macro render_field(field) %}
+  <p>
+    {{ field.label }}<br>
+    {{ field(**{'class': 'form-control'}) }}
     {% if field.errors %}
-        <div class="text-danger">
-            {% for e in field.errors %}
-                <small>{{ e }}</small><br>
-            {% endfor %}
-        </div>
+      <ul class="errors">
+      {% for error in field.errors %}
+        <li style="color:red;">{{ error }}</li>
+      {% endfor %}
+      </ul>
     {% endif %}
-</div>
+  </p>
 {% endmacro %}
